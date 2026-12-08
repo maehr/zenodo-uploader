@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import os
 import sys
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from pathlib import Path
 from typing import Annotated, Any
@@ -117,7 +117,7 @@ def _registry_client() -> httpx2.Client:
 
 
 @contextmanager
-def _tool_errors() -> Iterator[None]:
+def _tool_errors() -> Generator[None]:
     """Present every expected failure as a ToolError, never as a traceback.
 
     UsageError is a precondition the caller got wrong, ZenodoError is a failed
