@@ -2,7 +2,7 @@
 name: zenodo
 description: Create, update, version, publish, and delete records on Zenodo. Use when the user wants to deposit, archive, or publish something on Zenodo or the Zenodo sandbox, to change or re-version a record that is already there, to mirror an existing DOI, or when the user asks about a .zenodo.json file, a Zenodo community submission, or a Zenodo API token.
 license: AGPL-3.0-only
-compatibility: Needs either the zenodo MCP server or the zenodo-uploader CLI, plus a Zenodo API token.
+compatibility: Needs either the zenodo MCP server or the zenodo CLI, plus a Zenodo API token.
 ---
 
 # Work with records on Zenodo
@@ -34,7 +34,7 @@ shell command.
 Run the command line through `uvx`, which needs no install:
 
 ```bash
-uvx --from zenodo-uploader zenodo --help
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo --help
 ```
 
 This table maps one interface to the other.
@@ -208,7 +208,7 @@ or `metadata_file`, so one list can mix mirrored DOIs with records of your own.
 Run the list with a state file:
 
 ```bash
-uvx --from zenodo-uploader zenodo batch \
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo batch \
     --manifest manifest.json --state state.json --sandbox
 ```
 

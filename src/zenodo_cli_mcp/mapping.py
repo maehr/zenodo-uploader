@@ -75,7 +75,7 @@ def work_to_zenodo(
 
     Community membership is not part of the metadata. Zenodo stores the legacy
     ``communities`` deposit field but ignores it, so a record joins a community
-    through a review request instead. See :func:`zenodo_uploader.batch.mirror_entry`.
+    through a review request instead. See :func:`zenodo_cli_mcp.batch.mirror_entry`.
 
     Examples:
         >>> record = WorkRecord(doi="10.1/x", title="T", publication_year=2024,

@@ -1,17 +1,17 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.maehr/zenodo-uploader",
-  "title": "Zenodo Uploader",
-  "description": "A Zenodo client: create, update, version, and publish records.",
+  "name": "io.github.maehr/zenodo-cli-mcp",
+  "title": "Zenodo CLI & MCP",
+  "description": "Create, update, version, and publish Zenodo records from the command line or an AI agent.",
   "repository": {
-    "url": "https://github.com/maehr/zenodo-uploader",
+    "url": "https://github.com/maehr/zenodo-cli-mcp",
     "source": "github"
   },
   "version": "0.1.0",
   "packages": [
     {
       "registryType": "pypi",
-      "identifier": "zenodo-uploader",
+      "identifier": "zenodo-cli-mcp",
       "version": "0.1.0",
       "transport": {
         "type": "stdio"

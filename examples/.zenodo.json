@@ -1,5 +1,5 @@
 {
-  "title": "zenodo-uploader (example)",
+  "title": "Zenodo CLI & MCP (example)",
   "upload_type": "software",
   "description": "<p>An example <code>.zenodo.json</code> for uploading software to Zenodo from the command line. No <code>doi</code> field is present, so Zenodo mints a fresh DOI on publish.</p>",
   "publication_date": "2026-07-07",
@@ -24,7 +24,7 @@
   "keywords": ["zenodo", "doi", "cli"],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/maehr/zenodo-uploader",
+      "identifier": "https://github.com/maehr/zenodo-cli-mcp",
       "relation": "isSupplementTo",
       "resource_type": "software"
     }

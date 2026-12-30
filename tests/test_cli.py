@@ -11,8 +11,8 @@ import pytest
 from typer.testing import CliRunner
 
 from tests.conftest import DATACITE_CHAPTER, FakeZenodo
-from zenodo_uploader import cli
-from zenodo_uploader.zenodo import ZenodoClient
+from zenodo_cli_mcp import cli
+from zenodo_cli_mcp.zenodo import ZenodoClient
 
 runner = CliRunner()
 

@@ -9,8 +9,8 @@ project spaces.
 Requires [uv](https://docs.astral.sh/uv/) and Python ≥ 3.13:
 
 ```bash
-git clone https://github.com/maehr/zenodo-uploader.git
-cd zenodo-uploader
+git clone https://github.com/maehr/zenodo-cli-mcp.git
+cd zenodo-cli-mcp
 uv sync
 ```
 
@@ -68,7 +68,7 @@ Only a maintainer runs these steps. Do not run them to try them out.
    mcp-publisher publish        # reads server.json
    ```
 
-   The registry verifies ownership by looking for `<!-- mcp-name: io.github.maehr/zenodo-uploader -->`
+   The registry verifies ownership by looking for `<!-- mcp-name: io.github.maehr/zenodo-cli-mcp -->`
    in the published README. CI checks that the marker is present.
 
 5. Write the release notes on GitHub with `uv run git-cliff`.

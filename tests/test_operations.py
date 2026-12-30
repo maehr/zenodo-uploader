@@ -9,9 +9,9 @@ import httpx2
 import pytest
 
 from tests.conftest import FakeZenodo, datacite_handler
-from zenodo_uploader import operations
-from zenodo_uploader.operations import UsageError
-from zenodo_uploader.zenodo import ZenodoClient, ZenodoError
+from zenodo_cli_mcp import operations
+from zenodo_cli_mcp.operations import UsageError
+from zenodo_cli_mcp.zenodo import ZenodoClient, ZenodoError
 
 
 @pytest.fixture

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -11,8 +12,8 @@ import pytest
 from mcp.server.mcpserver.exceptions import ToolError
 
 from tests.conftest import DATACITE_CHAPTER, FakeZenodo, datacite_handler
-from zenodo_uploader import mcp
-from zenodo_uploader.zenodo import ZenodoClient
+from zenodo_cli_mcp import mcp
+from zenodo_cli_mcp.zenodo import ZenodoClient
 
 
 @pytest.fixture
@@ -39,6 +40,10 @@ def wired(
         lambda: httpx2.Client(transport=httpx2.MockTransport(datacite_handler)),
     )
     return fake_zenodo
+
+
+def test_server_reports_the_project_version() -> None:
+    assert mcp.server.version == version("zenodo-cli-mcp")
 
 
 def test_list_tools_exposes_the_lean_surface() -> None:

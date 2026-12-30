@@ -128,7 +128,7 @@ def process_entry(
 ) -> dict[str, Any]:
     """Create one record from a manifest entry; returns its state row.
 
-    The lifecycle itself lives in :mod:`zenodo_uploader.operations`. This adds
+    The lifecycle itself lives in :mod:`zenodo_cli_mcp.operations`. This adds
     only what the state file needs: the timestamp.
     """
     row = operations.create(

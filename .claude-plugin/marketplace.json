@@ -6,7 +6,7 @@
   "description": "Tools for depositing research output in open repositories.",
   "plugins": [
     {
-      "name": "zenodo-uploader",
+      "name": "zenodo-cli-mcp",
       "source": ".",
       "description": "Create, update, version, and publish Zenodo records, with a skill and an MCP server."
     }

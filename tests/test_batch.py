@@ -8,7 +8,7 @@ from pathlib import Path
 import httpx2
 
 from tests.conftest import FakeZenodo
-from zenodo_uploader.batch import (
+from zenodo_cli_mcp.batch import (
     ManifestEntry,
     load_manifest,
     load_state,
@@ -16,7 +16,7 @@ from zenodo_uploader.batch import (
     run_batch,
     save_state,
 )
-from zenodo_uploader.zenodo import ZenodoClient
+from zenodo_cli_mcp.zenodo import ZenodoClient
 
 
 def _entry(

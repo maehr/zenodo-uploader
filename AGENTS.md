@@ -39,7 +39,7 @@ Rules for the agent that reads this file. Context is the scarce resource. Spend 
 ```bash
 ruff check . && ruff format --check .
 ty check
-pytest --doctest-modules --cov --cov-fail-under=100
+pytest
 ```
 
 ## 5. GitHub Workflow

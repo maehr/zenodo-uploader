@@ -12,7 +12,7 @@ accepted, or declined.
 
 ## Handling tokens
 
-`zenodo-uploader` uses personal access tokens (`ZENODO_TOKEN` and
+Zenodo CLI & MCP uses personal access tokens (`ZENODO_TOKEN` and
 `ZENODO_SANDBOX_TOKEN`) that grant write access to your Zenodo account. To keep them
 safe:
 

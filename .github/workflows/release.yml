@@ -54,7 +54,7 @@ jobs:
     # the reviewers under Settings > Environments > pypi.
     environment:
       name: pypi
-      url: https://pypi.org/p/zenodo-uploader
+      url: https://pypi.org/p/zenodo-cli-mcp
     permissions:
       contents: read
       # OIDC for PyPI trusted publishing. No long-lived API token is stored.

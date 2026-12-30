@@ -21,7 +21,7 @@ body:
       label: Steps to reproduce
       description: The command you ran (with tokens redacted) and what you did.
       placeholder: |
-        uv run zenodo-uploader from-doi 10.xxxx/yyyy --dry-run
+        uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --from-doi 10.xxxx/yyyy --dry-run
       render: shell
     validations:
       required: true

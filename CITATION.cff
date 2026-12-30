@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: zenodo-uploader
+title: Zenodo CLI & MCP
 message: >-
   If you use this software, please cite it using the
   metadata from this file.
@@ -10,8 +10,8 @@ authors:
     email: moritz.maehr@gmail.com
     orcid: 'https://orcid.org/0000-0002-1367-1618'
     affiliation: University of Bern
-repository-code: 'https://github.com/maehr/zenodo-uploader'
-url: 'https://github.com/maehr/zenodo-uploader'
+repository-code: 'https://github.com/maehr/zenodo-cli-mcp'
+url: 'https://github.com/maehr/zenodo-cli-mcp'
 abstract: >-
   A Zenodo client for the command line and for agents. Create a record from your own
   metadata or by mirroring an existing DOI, attach files, change the metadata, publish
