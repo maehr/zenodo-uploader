@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/zenodo-cli-mcp.svg)](https://pypi.org/project/zenodo-cli-mcp/)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25797878.svg)](https://doi.org/10.5281/zenodo.25797878)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](https://github.com/maehr/zenodo-cli-mcp/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/python-%E2%89%A5%203.13-blue.svg)](https://github.com/maehr/zenodo-cli-mcp/blob/main/pyproject.toml)
 
