@@ -32,33 +32,10 @@ jobs:
       - name: Type check
         run: uv run ty check
 
-      - name: Tests (doctests + 100% coverage)
+      - name: Tests (doctests + release metadata + 100% coverage)
         run: uv run pytest
 
-      - name: Validate the plugin manifest
+      - name: Validate server.json for the MCP Registry
         run: |
-          python3 -c "
-          import json, pathlib, sys
-          for name in ('.mcp.json', '.claude-plugin/plugin.json', '.claude-plugin/marketplace.json', 'server.json'):
-              json.loads(pathlib.Path(name).read_text())
-          print('manifests parse')
-          "
-
-      - name: Check that server.json matches the project version
-        run: |
-          project="$(uv version --short)"
-          python3 -c "
-          import json, pathlib, sys
-          d = json.loads(pathlib.Path('server.json').read_text())
-          want = sys.argv[1]
-          got = {d['version'], d['packages'][0]['version']}
-          if got != {want}:
-              raise SystemExit(f'server.json has {got}, pyproject has {want}')
-          print(f'server.json matches {want}')
-          " "$project"
-
-      - name: Check the MCP registry ownership marker
-        # The registry verifies PyPI ownership by finding this string in the
-        # published package README. A silent drop breaks publishing later.
-        run: |
-          grep -q '<!-- mcp-name: io.github.maehr/zenodo-cli-mcp -->' README.md
+          bash .github/scripts/install-mcp-publisher.sh
+          ./mcp-publisher validate --offline server.json

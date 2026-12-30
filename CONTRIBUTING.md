@@ -45,33 +45,46 @@ Only a maintainer runs these steps. Do not run them to try them out.
 
 **Caution: a release to PyPI and to the MCP Registry is public and permanent. Check the version first.**
 
-1. Bump the version and write the tag.
+### Rehearse on TestPyPI
+
+1. Start the `Release` workflow manually from `main`.
+2. Install the wheel from its TestPyPI file URL, then check both commands.
 
    ```bash
-   uv run cz bump
+   uvx --from "zenodo-cli-mcp @ <TestPyPI wheel URL>" zenodo --help
+   uvx --from "zenodo-cli-mcp @ <TestPyPI wheel URL>" zenodo-mcp
    ```
 
-2. Set the same version in `server.json`, in both `version` and `packages[0].version`.
-3. Commit that change, then push the branch and the tag.
+A manual run builds a unique `.devN` version and cannot publish to PyPI.
+Start a new run for each rehearsal. Do not re-run an old one.
+
+### Publish
+
+1. Set the version in `pyproject.toml`, `server.json` (two places), `.claude-plugin/plugin.json`, and `CITATION.cff`.
+   Version `0.1.0` is already set. The tests check that all versions agree.
+2. Update the lockfile and the changelog.
 
    ```bash
-   git push --follow-tags
+   uv lock
+   uv run --locked git-cliff --tag vX.Y.Z --output CHANGELOG.md
    ```
 
-   The `Release` workflow builds the distributions, runs the full gate, and waits
-   for approval on the `pypi` environment before it publishes.
-
-4. Publish the server entry to the MCP Registry.
+3. Merge these changes to `main` through a pull request.
+4. Create a signed tag on the merged commit, then push it. Do not use `cz bump`.
 
    ```bash
-   mcp-publisher login github   # the namespace is io.github.maehr/*
-   mcp-publisher publish        # reads server.json
+   git tag -s vX.Y.Z -m "vX.Y.Z"
+   git push origin vX.Y.Z
    ```
 
-   The registry verifies ownership by looking for `<!-- mcp-name: io.github.maehr/zenodo-cli-mcp -->`
-   in the published README. CI checks that the marker is present.
+5. Examine the build artifacts, then approve the `pypi` environment.
+   The workflow publishes to PyPI, then to the MCP Registry.
+6. Create the GitHub release from the tag with the changelog.
 
-5. Write the release notes on GitHub with `uv run git-cliff`.
+If the registry job fails because of a temporary error, retry only that job.
+If `server.json` or the README contains an error, publish a new patch version.
+
+The registry finds the `mcp-name` comment in the README on PyPI to verify ownership. Do not remove it.
 
 ## Reporting security issues
 
