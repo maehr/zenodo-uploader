@@ -2,7 +2,7 @@
   "mcpServers": {
     "zenodo": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/maehr/zenodo-cli-mcp", "zenodo-mcp"]
+      "args": ["--from", "zenodo-cli-mcp", "zenodo-mcp"]
     }
   }
 }
