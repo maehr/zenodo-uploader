@@ -8,7 +8,7 @@ from typing import Any
 import httpx2
 import pytest
 
-from zenodo_uploader.zenodo import ZenodoClient
+from zenodo_cli_mcp.zenodo import ZenodoClient
 
 DATACITE_CHAPTER: dict[str, Any] = {
     "doi": "10.5555/example-chapter",

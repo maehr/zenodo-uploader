@@ -8,8 +8,8 @@ import httpx2
 import pytest
 
 from tests.conftest import FakeZenodo
-from zenodo_uploader.models import Creator, ZenodoMetadata
-from zenodo_uploader.zenodo import MAX_ATTEMPTS, ZenodoClient, ZenodoError
+from zenodo_cli_mcp.models import Creator, ZenodoMetadata
+from zenodo_cli_mcp.zenodo import MAX_ATTEMPTS, ZenodoClient, ZenodoError
 
 
 def _metadata(doi: str = "10.1/x") -> ZenodoMetadata:
@@ -175,7 +175,7 @@ def test_submit_review_no_comment(client: ZenodoClient, fake_zenodo: FakeZenodo)
 
 
 def _published(client: ZenodoClient, fake: FakeZenodo, tmp_path: Path, doi: str) -> int:
-    from zenodo_uploader.models import Creator, ZenodoMetadata
+    from zenodo_cli_mcp.models import Creator, ZenodoMetadata
 
     dep = client.create_deposition(
         ZenodoMetadata(
@@ -195,7 +195,7 @@ def _published(client: ZenodoClient, fake: FakeZenodo, tmp_path: Path, doi: str)
 
 
 def test_is_zenodo_doi() -> None:
-    from zenodo_uploader.zenodo import is_zenodo_doi
+    from zenodo_cli_mcp.zenodo import is_zenodo_doi
 
     assert is_zenodo_doi("10.5281/zenodo.1") is True  # production
     assert is_zenodo_doi("10.5072/zenodo.1") is True  # sandbox

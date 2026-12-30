@@ -29,7 +29,7 @@ log = structlog.get_logger()
 class UsageError(ValueError):
     """The caller asked for something Zenodo will not do.
 
-    Distinct from :class:`~zenodo_uploader.zenodo.ZenodoError`, which means a
+    Distinct from :class:`~zenodo_cli_mcp.zenodo.ZenodoError`, which means a
     request failed. Each adapter turns this into its own kind of error.
     """
 

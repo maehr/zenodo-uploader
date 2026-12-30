@@ -5,7 +5,7 @@ on production needs two independent confirmations; see :func:`_guard_production`
 
 Start it with::
 
-    uvx --from zenodo-uploader zenodo-mcp
+    zenodo-mcp
 """
 
 from __future__ import annotations
@@ -14,6 +14,7 @@ import os
 import sys
 from collections.abc import Generator
 from contextlib import contextmanager
+from importlib.metadata import version
 from pathlib import Path
 from typing import Annotated, Any
 
@@ -33,6 +34,7 @@ structlog.configure(logger_factory=structlog.PrintLoggerFactory(sys.stderr))
 
 server = MCPServer(
     name="zenodo",
+    version=version("zenodo-cli-mcp"),
     instructions=(
         "Create, update, version, and publish Zenodo records. Mirroring an existing "
         "DOI is one way to create one: pass doi to create_record. Every tool works "

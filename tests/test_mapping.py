@@ -6,9 +6,9 @@ import httpx2
 import pytest
 
 from tests.conftest import DATACITE_CHAPTER
-from zenodo_uploader.datacite import fetch_doi, parse_datacite, parse_related
-from zenodo_uploader.mapping import default_description, upload_type_for, work_to_zenodo
-from zenodo_uploader.models import Creator, RelatedIdentifier, WorkRecord, ZenodoMetadata
+from zenodo_cli_mcp.datacite import fetch_doi, parse_datacite, parse_related
+from zenodo_cli_mcp.mapping import default_description, upload_type_for, work_to_zenodo
+from zenodo_cli_mcp.models import Creator, RelatedIdentifier, WorkRecord, ZenodoMetadata
 
 
 def test_parse_datacite_full_record() -> None:

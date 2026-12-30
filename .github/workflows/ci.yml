@@ -61,4 +61,4 @@ jobs:
         # The registry verifies PyPI ownership by finding this string in the
         # published package README. A silent drop breaks publishing later.
         run: |
-          grep -q '<!-- mcp-name: io.github.maehr/zenodo-uploader -->' README.md
+          grep -q '<!-- mcp-name: io.github.maehr/zenodo-cli-mcp -->' README.md

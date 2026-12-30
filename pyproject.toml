@@ -1,7 +1,7 @@
 [project]
-name = "zenodo-uploader"
+name = "zenodo-cli-mcp"
 version = "0.1.0"
-description = "A Zenodo client: create, update, version, and publish records, from an agent or the CLI"
+description = "Create, update, version, and publish Zenodo records from the command line or an AI agent."
 readme = "README.md"
 authors = [
     { name = "Moritz Mähr", email = "14755525+maehr@users.noreply.github.com" }
@@ -20,13 +20,13 @@ dependencies = [
 ]
 
 [project.urls]
-Repository = "https://github.com/maehr/zenodo-uploader"
-Issues = "https://github.com/maehr/zenodo-uploader/issues"
+Repository = "https://github.com/maehr/zenodo-cli-mcp"
+Issues = "https://github.com/maehr/zenodo-cli-mcp/issues"
 
 [project.scripts]
-zenodo-uploader = "zenodo_uploader.cli:app"
-zenodo = "zenodo_uploader.cli:app"
-zenodo-mcp = "zenodo_uploader.mcp:main"
+zenodo = "zenodo_cli_mcp.cli:app"
+zenodo-mcp = "zenodo_cli_mcp.mcp:main"
+zenodo-cli-mcp = "zenodo_cli_mcp.mcp:main"
 
 [dependency-groups]
 dev = [
@@ -56,7 +56,7 @@ select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 exclude = ["examples"]
 
 [tool.pytest.ini_options]
-addopts = "--doctest-modules --cov=zenodo_uploader --cov-report=term-missing --cov-fail-under=100"
+addopts = "--doctest-modules --cov=zenodo_cli_mcp --cov-report=term-missing --cov-fail-under=100"
 testpaths = ["tests", "src"]
 
 [tool.coverage.run]

@@ -1,14 +1,14 @@
-# zenodo-uploader
+# Zenodo CLI & MCP
 
-[![CI](https://github.com/maehr/zenodo-uploader/actions/workflows/ci.yml/badge.svg)](https://github.com/maehr/zenodo-uploader/actions/workflows/ci.yml)
+[![CI](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml)
 [![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-%E2%89%A5%203.13-blue.svg)](pyproject.toml)
 
-> A Zenodo client: create, update, version, and publish records, from an agent or from the command line.
+> Create, update, version, and publish Zenodo records from the command line or an AI agent.
 
-<!-- mcp-name: io.github.maehr/zenodo-uploader -->
+<!-- mcp-name: io.github.maehr/zenodo-cli-mcp -->
 
-**zenodo-uploader** works with one thing: a Zenodo **deposition**. You create one from your own metadata, attach files, change it, publish it, and later publish a new version of it — all through the [Zenodo REST API](https://developers.zenodo.org/).
+**Zenodo CLI & MCP** works with one thing: a Zenodo **deposition**. You create one from your own metadata, attach files, change it, publish it, and later publish a new version of it — all through the [Zenodo REST API](https://developers.zenodo.org/).
 
 ```
 create ──> add files ──> update metadata ──> publish
@@ -29,21 +29,20 @@ The project ships three interfaces over one core:
 
 ## Install
 
-> **Not on PyPI yet.** The `uvx --from zenodo-uploader …` commands below start to
-> work with the first release. Until then, clone the repository and replace
-> `uvx --from zenodo-uploader` with `uv run` inside the checkout.
+> **Not on PyPI yet.** Until the first release, the commands below get the package
+> from this GitHub repository. Do not install `zenodo-cli-mcp` from PyPI before then.
 
 Everything runs through [uv](https://docs.astral.sh/uv/). You need Python 3.13 or later.
 
 ```bash
-uvx --from zenodo-uploader zenodo-uploader --help
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo --help
 ```
 
 To work on the code instead, clone the repository:
 
 ```bash
-git clone https://github.com/maehr/zenodo-uploader.git
-cd zenodo-uploader
+git clone https://github.com/maehr/zenodo-cli-mcp.git
+cd zenodo-cli-mcp
 uv sync
 ```
 
@@ -70,8 +69,8 @@ The sandbox is a separate service with separate accounts. To rehearse, register 
 One install gives you the skill and the server together:
 
 ```
-/plugin marketplace add maehr/zenodo-uploader
-/plugin install zenodo-uploader@maehr
+/plugin marketplace add maehr/zenodo-cli-mcp
+/plugin install zenodo-cli-mcp@maehr
 ```
 
 ### As a plain MCP server
@@ -83,7 +82,7 @@ Add this to your MCP client configuration:
   "mcpServers": {
     "zenodo": {
       "command": "uvx",
-      "args": ["--from", "zenodo-uploader", "zenodo-mcp"],
+      "args": ["--from", "git+https://github.com/maehr/zenodo-cli-mcp", "zenodo-mcp"],
       "env": { "ZENODO_SANDBOX_TOKEN": "..." }
     }
   }
@@ -116,37 +115,37 @@ Every tool works against the sandbox unless you pass `sandbox: false`.
 
 ## Use it from the command line
 
-The command is `zenodo` (`zenodo-uploader` also works).
+The command is `zenodo`.
 
 ```bash
 # Create from your own metadata. Every field goes to Zenodo unchanged.
-uvx --from zenodo-uploader zenodo create --metadata record.json --file data.csv --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --metadata record.json --file data.csv --sandbox
 
 # Create by mirroring an existing DOI, keeping that DOI
-uvx --from zenodo-uploader zenodo create --from-doi 10.30965/9783657796823 --file chapter.pdf --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --file chapter.pdf --sandbox
 
 # Show what a DOI maps to. This writes nothing.
-uvx --from zenodo-uploader zenodo create --from-doi 10.30965/9783657796823 --dry-run
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --dry-run
 
 # Work on an existing deposition
-uvx --from zenodo-uploader zenodo files ls 1234567 --sandbox
-uvx --from zenodo-uploader zenodo files add 1234567 extra.csv --sandbox
-uvx --from zenodo-uploader zenodo files rm 1234567 old.csv --sandbox
-uvx --from zenodo-uploader zenodo update 1234567 --metadata record.json --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files ls 1234567 --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files add 1234567 extra.csv --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files rm 1234567 old.csv --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo update 1234567 --metadata record.json --sandbox
 
 # Publish it, then publish a new version later
-uvx --from zenodo-uploader zenodo publish 1234567 --sandbox
-uvx --from zenodo-uploader zenodo new-version 1234567 --file v2.csv --sandbox --publish
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo publish 1234567 --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo new-version 1234567 --file v2.csv --sandbox --publish
 
 # Send a draft to a community, and clean up a draft you do not want
-uvx --from zenodo-uploader zenodo submit 1234567 --community my-community --sandbox
-uvx --from zenodo-uploader zenodo delete 1234567 --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo submit 1234567 --community my-community --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo delete 1234567 --sandbox
 
 # Ask whether a DOI is already mirrored
-uvx --from zenodo-uploader zenodo check 10.30965/9783657796823
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo check 10.30965/9783657796823
 
 # Create many records from one list, resumably
-uvx --from zenodo-uploader zenodo batch --manifest manifest.json --state state.json --sandbox
+uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo batch --manifest manifest.json --state state.json --sandbox
 ```
 
 ### The safety ladder

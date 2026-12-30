@@ -7,9 +7,9 @@ from typing import Any
 import httpx2
 import pytest
 
-from zenodo_uploader.crossref import fetch_doi, parse_crossref
-from zenodo_uploader.mapping import work_to_zenodo
-from zenodo_uploader.resolve import fetch_work
+from zenodo_cli_mcp.crossref import fetch_doi, parse_crossref
+from zenodo_cli_mcp.mapping import work_to_zenodo
+from zenodo_cli_mcp.resolve import fetch_work
 
 CROSSREF_BOOK: dict[str, Any] = {
     "DOI": "10.30965/9783657796823",

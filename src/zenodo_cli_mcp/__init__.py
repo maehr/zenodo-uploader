@@ -1,4 +1,4 @@
-"""zenodo-uploader: mirror DOIs and upload records to Zenodo."""
+"""Zenodo CLI & MCP: create, update, version, and publish Zenodo records."""
 
 from .crossref import parse_crossref
 from .datacite import parse_datacite
