@@ -1,8 +1,9 @@
 # Zenodo CLI & MCP
 
 [![CI](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/maehr/zenodo-cli-mcp/actions/workflows/ci.yml)
-[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](LICENSE)
-[![Python](https://img.shields.io/badge/python-%E2%89%A5%203.13-blue.svg)](pyproject.toml)
+[![PyPI](https://img.shields.io/pypi/v/zenodo-cli-mcp.svg)](https://pypi.org/project/zenodo-cli-mcp/)
+[![License: AGPL-3.0-only](https://img.shields.io/badge/license-AGPL--3.0--only-blue.svg)](https://github.com/maehr/zenodo-cli-mcp/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/python-%E2%89%A5%203.13-blue.svg)](https://github.com/maehr/zenodo-cli-mcp/blob/main/pyproject.toml)
 
 > Create, update, version, and publish Zenodo records from the command line or an AI agent.
 
@@ -29,13 +30,19 @@ The project ships three interfaces over one core:
 
 ## Install
 
-> **Not on PyPI yet.** Until the first release, the commands below get the package
-> from this GitHub repository. Do not install `zenodo-cli-mcp` from PyPI before then.
-
 Everything runs through [uv](https://docs.astral.sh/uv/). You need Python 3.13 or later.
 
+Install the CLI and the MCP server together:
+
 ```bash
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo --help
+uv tool install zenodo-cli-mcp
+```
+
+Or run either command without a permanent installation:
+
+```bash
+uvx --from zenodo-cli-mcp zenodo --help
+uvx --from zenodo-cli-mcp zenodo-mcp
 ```
 
 To work on the code instead, clone the repository:
@@ -82,7 +89,7 @@ Add this to your MCP client configuration:
   "mcpServers": {
     "zenodo": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/maehr/zenodo-cli-mcp", "zenodo-mcp"],
+      "args": ["--from", "zenodo-cli-mcp", "zenodo-mcp"],
       "env": { "ZENODO_SANDBOX_TOKEN": "..." }
     }
   }
@@ -119,33 +126,33 @@ The command is `zenodo`.
 
 ```bash
 # Create from your own metadata. Every field goes to Zenodo unchanged.
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --metadata record.json --file data.csv --sandbox
+uvx --from zenodo-cli-mcp zenodo create --metadata record.json --file data.csv --sandbox
 
 # Create by mirroring an existing DOI, keeping that DOI
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --file chapter.pdf --sandbox
+uvx --from zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --file chapter.pdf --sandbox
 
 # Show what a DOI maps to. This writes nothing.
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --dry-run
+uvx --from zenodo-cli-mcp zenodo create --from-doi 10.30965/9783657796823 --dry-run
 
 # Work on an existing deposition
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files ls 1234567 --sandbox
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files add 1234567 extra.csv --sandbox
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo files rm 1234567 old.csv --sandbox
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo update 1234567 --metadata record.json --sandbox
+uvx --from zenodo-cli-mcp zenodo files ls 1234567 --sandbox
+uvx --from zenodo-cli-mcp zenodo files add 1234567 extra.csv --sandbox
+uvx --from zenodo-cli-mcp zenodo files rm 1234567 old.csv --sandbox
+uvx --from zenodo-cli-mcp zenodo update 1234567 --metadata record.json --sandbox
 
 # Publish it, then publish a new version later
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo publish 1234567 --sandbox
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo new-version 1234567 --file v2.csv --sandbox --publish
+uvx --from zenodo-cli-mcp zenodo publish 1234567 --sandbox
+uvx --from zenodo-cli-mcp zenodo new-version 1234567 --file v2.csv --sandbox --publish
 
 # Send a draft to a community, and clean up a draft you do not want
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo submit 1234567 --community my-community --sandbox
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo delete 1234567 --sandbox
+uvx --from zenodo-cli-mcp zenodo submit 1234567 --community my-community --sandbox
+uvx --from zenodo-cli-mcp zenodo delete 1234567 --sandbox
 
 # Ask whether a DOI is already mirrored
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo check 10.30965/9783657796823
+uvx --from zenodo-cli-mcp zenodo check 10.30965/9783657796823
 
 # Create many records from one list, resumably
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo batch --manifest manifest.json --state state.json --sandbox
+uvx --from zenodo-cli-mcp zenodo batch --manifest manifest.json --state state.json --sandbox
 ```
 
 ### The safety ladder
@@ -206,7 +213,7 @@ Zenodo rejects a record with an empty description. Many DataCite records carry n
 
 Every field goes to Zenodo unchanged, so Zenodo-specific fields such as `version`, `access_right`, `contributors`, and `grants` survive. Five fields are required: `title`, `upload_type`, `description`, `publication_date`, and a `name` for each creator. A missing field fails with a clear message, before any request is sent.
 
-Omit the `doi` field to let Zenodo mint a DOI. Include it to keep an identifier that you already own. See [`examples/.zenodo.json`](examples/.zenodo.json).
+Omit the `doi` field to let Zenodo mint a DOI. Include it to keep an identifier that you already own. See [`examples/.zenodo.json`](https://github.com/maehr/zenodo-cli-mcp/blob/main/examples/.zenodo.json).
 
 ## Change a record that already exists
 
@@ -239,7 +246,7 @@ A submitted request is not a published record. A curator of the community must a
 
 ## Examples
 
-See [`examples/`](examples/) for a DataCite DOI, a Crossref DOI, and a `.zenodo.json` file.
+See [`examples/`](https://github.com/maehr/zenodo-cli-mcp/tree/main/examples) for a DataCite DOI, a Crossref DOI, and a `.zenodo.json` file.
 
 ## Develop
 
@@ -251,20 +258,20 @@ uv run ty check          # types
 uv run prek run --all-files
 ```
 
-Read [AGENTS.md](AGENTS.md) for the tooling specification. Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Run `uv run cz commit` to write one. [git-cliff](https://git-cliff.org/) generates the changelog.
+Read [AGENTS.md](https://github.com/maehr/zenodo-cli-mcp/blob/main/AGENTS.md) for the tooling specification. Commits follow [Conventional Commits](https://www.conventionalcommits.org/). Run `uv run cz commit` to write one. [git-cliff](https://git-cliff.org/) generates the changelog.
 
 ## Contribute
 
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) and the [Code of Conduct](CODE_OF_CONDUCT.md).
+Contributions are welcome. Read [CONTRIBUTING.md](https://github.com/maehr/zenodo-cli-mcp/blob/main/CONTRIBUTING.md) and the [Code of Conduct](https://github.com/maehr/zenodo-cli-mcp/blob/main/CODE_OF_CONDUCT.md).
 
 ## Security
 
-To report a vulnerability, read [SECURITY.md](SECURITY.md). Report it privately.
+To report a vulnerability, read [SECURITY.md](https://github.com/maehr/zenodo-cli-mcp/blob/main/SECURITY.md). Report it privately.
 
 ## Cite
 
-To cite this software, use the metadata in [CITATION.cff](CITATION.cff). GitHub renders it behind the "Cite this repository" button.
+To cite this software, use the metadata in [CITATION.cff](https://github.com/maehr/zenodo-cli-mcp/blob/main/CITATION.cff). GitHub renders it behind the "Cite this repository" button.
 
 ## License
 
-Code: [AGPL-3.0-only](LICENSE).
+Code: [AGPL-3.0-only](https://github.com/maehr/zenodo-cli-mcp/blob/main/LICENSE).

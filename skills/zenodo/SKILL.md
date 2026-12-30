@@ -34,7 +34,7 @@ shell command.
 Run the command line through `uvx`, which needs no install:
 
 ```bash
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo --help
+uvx --from zenodo-cli-mcp zenodo --help
 ```
 
 This table maps one interface to the other.
@@ -208,7 +208,7 @@ or `metadata_file`, so one list can mix mirrored DOIs with records of your own.
 Run the list with a state file:
 
 ```bash
-uvx --from git+https://github.com/maehr/zenodo-cli-mcp zenodo batch \
+uvx --from zenodo-cli-mcp zenodo batch \
     --manifest manifest.json --state state.json --sandbox
 ```
 
