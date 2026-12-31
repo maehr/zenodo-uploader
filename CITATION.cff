@@ -29,5 +29,4 @@ keywords:
   - agent-skill
 license: AGPL-3.0-only
 version: 0.1.0
-# Add the Zenodo concept DOI here after the first archived release:
-# doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25797878
